@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 
 from dataproc.extract_data import load_data
 from dataproc.pre_proc import preprocess_data
-from train import train
+from train import train_advanced
 
 def test(model, X_test, y_test):
     """
@@ -34,7 +34,7 @@ if __name__ == "__main__":
     batch_size = 32
     
     # Train the model
-    model = train(X_train, y_train, X_dev, y_dev, input_shape, num_classes, epochs, batch_size)
+    model, history, best_hps = train_advanced(X_train, y_train, X_dev, y_dev, input_shape, num_classes, epochs, batch_size)
     
     # Evaluate the model on the test set
     test_loss, test_accuracy = test(model, X_test, y_test)
