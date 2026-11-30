@@ -1,0 +1,40 @@
+import sys, os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from dataproc.extract_data import load_data
+from dataproc.pre_proc import preprocess_data
+from train import train
+
+def test(model, X_test, y_test):
+    """
+    Evaluate the trained model on the test set.
+    
+    Args:
+        model: Trained Keras model.
+        X_test (np.ndarray): Test features.
+        y_test (np.ndarray): Test labels.
+    
+    Returns:
+        test_loss: Loss on the test set.
+        test_accuracy: Accuracy on the test set.
+    """
+    test_loss, test_accuracy = model.evaluate(X_test, y_test)
+    print(f"Test Loss: {test_loss:.4f}, Test Accuracy: {test_accuracy:.4f}")
+    return test_loss, test_accuracy
+
+if __name__ == "__main__":
+    # Load and preprocess the data
+    X, y = load_data()
+    X_train, X_dev, X_test, y_train, y_dev, y_test = preprocess_data(X, y)
+    
+    # Define model parameters
+    input_shape = (X_train.shape[1],)
+    num_classes = y_train.shape[1]
+    epochs = 100
+    batch_size = 32
+    
+    # Train the model
+    model = train(X_train, y_train, X_dev, y_dev, input_shape, num_classes, epochs, batch_size)
+    
+    # Evaluate the model on the test set
+    test_loss, test_accuracy = test(model, X_test, y_test)
