@@ -27,3 +27,17 @@ def load_data():
     # Sanity checks
     print("y shape after one-hot encoding:", y.shape, "dtype:", y.dtype)
     return X, y
+
+def load_data_for_clustering():
+    """
+    Load and preprocess the data for clustering from the .mat file.
+    
+    Returns:
+        X (np.ndarray): Features array of shape (n_samples, n_features).
+    """
+    # Load the data from the .mat file
+    mat_data = sio.loadmat('C:\\Users\\tmunk\\OneDrive\\Documents\\GitHub\\L1-TCM-Net\\data\\categories_normalized_trainingset.mat')
+    X = mat_data['TCM_normalized'].astype(np.float32)  # Features
+    print("X shape:", X.shape, "dtype:", X.dtype)
+
+    return X

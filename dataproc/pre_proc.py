@@ -63,3 +63,55 @@ def preprocess_data(X, y):
     X_train_scaled, X_dev_scaled, X_test_scaled = standardize_data(X_train, X_dev, X_test)
     
     return X_train_scaled, X_dev_scaled, X_test_scaled, y_train, y_dev, y_test
+
+def standardize_data_for_clustering(X):
+    """
+    Preprocess the data for clustering by standardizing.
+    
+    Args:
+        X (np.ndarray): Features array.
+    Returns:
+        X_scaled (np.ndarray): Standardized features array.
+    """
+    scaler = StandardScaler()
+    
+    # Fit on the entire dataset and transform
+    X_scaled = scaler.fit_transform(X)
+    
+    return X_scaled
+
+def perform_PCA(X, n_components=0.95):
+    """
+    Perform PCA on the features to reduce dimensionality.
+    
+    Args:
+        X (np.ndarray): Features array.
+        n_components (int): Number of principal components to keep.
+    
+    Returns:
+        X_pca (np.ndarray): Transformed features array with reduced dimensions.
+    """
+    from sklearn.decomposition import PCA
+    
+    pca = PCA(n_components=n_components)
+    X_pca = pca.fit_transform(X)
+
+    print(pca.n_components_)
+    return X_pca
+
+def preprocess_data_for_clustering(X):
+    """
+    Preprocess the data for clustering by standardizing and performing PCA.
+    
+    Args:
+        X (np.ndarray): Features array.
+    Returns:
+        X_processed (np.ndarray): Preprocessed features array ready for clustering.
+    """
+    # Standardize the features
+    X_scaled = standardize_data_for_clustering(X)
+    
+    # Perform PCA for dimensionality reduction
+    X_pca = perform_PCA(X_scaled, n_components=0.95)
+    
+    return X_pca
