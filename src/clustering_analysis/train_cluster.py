@@ -42,7 +42,7 @@ def train_kmeans(X):
     kmeans = KMeans(
             n_clusters=12, 
             init=init_centroids,
-            n_init=50,
+            n_init=1,
             max_iter=500,
             tol=1e-4,
             random_state=42
@@ -76,7 +76,7 @@ def train_kmeans_constrained(X):
             size_min=50,
             size_max=50,
             init=init_centroids,
-            n_init=50,
+            n_init=1,
             max_iter=500,
             tol=1e-4,
             random_state=42
