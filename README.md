@@ -1,4 +1,4 @@
-# L1-TCM-Net
+# tcm-l1-net
 
 A neural-network approach to classifying **Traditional Chinese Medicine (TCM)** samples from multi-sensor feature data.
 
